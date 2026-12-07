@@ -28,7 +28,8 @@ function setCanonical(href: string) {
 export function applySeo(entry: Partial<SeoEntry>, path: string) {
   const seo: SeoEntry = { ...DEFAULT_SEO, ...entry }
   const url = SITE.url + (path === '/' ? '' : path)
-  const image = SITE.url + (seo.image ?? SITE.logo)
+  const imagePath = seo.image ?? SITE.logo
+  const image = /^https?:\/\//.test(imagePath) ? imagePath : SITE.url + imagePath
 
   document.title = seo.title
   setMeta('name', 'description', seo.description)

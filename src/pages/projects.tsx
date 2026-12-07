@@ -1,94 +1,74 @@
 import { useState } from 'react'
 import { Link } from 'wouter'
-import { Building2, CalendarDays, HandHeart, MapPin } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Building2, CalendarDays, ChevronRight, HandHeart, Loader2, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
-import { cn } from '@/lib/utils'
-import { formatDate, formatINR } from '@/lib/format'
 import {
-  PROJECT_TYPES,
-  projects,
-  type Project,
-  type ProjectStatus,
-  type ProjectType,
-} from '@/data/projects'
-
-const statusStyles: Record<ProjectStatus, string> = {
-  Planning: 'bg-amber-100 text-amber-800 hover:bg-amber-100',
-  'In Progress': 'bg-blue-100 text-blue-800 hover:bg-blue-100',
-  Completed: 'bg-green-100 text-green-800 hover:bg-green-100',
-}
+  PhotoPlaceholder,
+  ProjectProgress,
+  StatusBadge,
+  TypeBadge,
+} from '@/components/Projects/ProjectBits'
+import { formatDate } from '@/lib/format'
+import { useProjects } from '@/lib/projects-api'
+import { PROJECT_TYPES, type Project, type ProjectType } from '@/data/projects'
 
 function ProjectCard({ project }: { project: Project }) {
-  const hasFunding =
-    project.targetAmount !== undefined && project.raisedAmount !== undefined
-  const percent = hasFunding
-    ? Math.min(100, Math.round((project.raisedAmount! / project.targetAmount!) * 100))
-    : project.progressPercent
-
   return (
-    <Card className='overflow-hidden flex flex-col hover:shadow-md transition-shadow'>
-      {project.image ? (
-        <img
-          src={project.image}
-          alt={project.title}
-          loading='lazy'
-          className='h-48 w-full object-cover'
-        />
-      ) : (
-        <div className='h-48 w-full bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center'>
-          <Building2 className='h-16 w-16 text-primary/40' />
-        </div>
-      )}
+    <Link href={`/projects/${project.id}`}>
+      <Card className='overflow-hidden flex flex-col h-full cursor-pointer hover:shadow-md hover:border-primary/40 transition-all'>
+        {project.coverPhotoUrl ? (
+          <img
+            src={project.coverPhotoUrl}
+            alt={project.title}
+            loading='lazy'
+            className='h-48 w-full object-cover'
+          />
+        ) : (
+          <PhotoPlaceholder className='h-48 w-full' label={project.title} />
+        )}
 
-      <CardContent className='p-6 flex flex-col flex-1 gap-4'>
-        <div className='flex flex-wrap gap-2'>
-          <Badge variant='outline' className='border-primary/40 text-primary'>
-            {project.type}
-          </Badge>
-          <Badge className={statusStyles[project.status]}>{project.status}</Badge>
-        </div>
+        <CardContent className='p-6 flex flex-col flex-1 gap-4'>
+          <div className='flex flex-wrap gap-2'>
+            <TypeBadge type={project.type} />
+            <StatusBadge status={project.status} />
+          </div>
 
-        <div>
-          <h2 className='text-xl font-semibold text-primary mb-1'>{project.title}</h2>
-          <p className='flex items-center gap-1 text-sm text-muted-foreground'>
-            <MapPin className='h-4 w-4' /> {project.location}
-          </p>
-        </div>
-
-        <p className='text-muted-foreground flex-1'>{project.description}</p>
-
-        {percent !== undefined && (
-          <div className='space-y-2'>
-            <div className='flex justify-between text-sm'>
-              <span className='font-medium'>
-                {hasFunding ? 'Funds raised' : 'Work progress'}
-              </span>
-              <span className='font-semibold text-primary'>{percent}%</span>
-            </div>
-            <Progress value={percent} className='h-2' />
-            {hasFunding && (
-              <p className='text-sm text-muted-foreground'>
-                {formatINR(project.raisedAmount!)} of {formatINR(project.targetAmount!)}
+          <div>
+            <h2 className='text-xl font-semibold text-primary mb-1'>{project.title}</h2>
+            {project.location && (
+              <p className='flex items-center gap-1 text-sm text-muted-foreground'>
+                <MapPin className='h-4 w-4' /> {project.location}
               </p>
             )}
           </div>
-        )}
 
-        <p className='flex items-center gap-1 text-xs text-muted-foreground'>
-          <CalendarDays className='h-3.5 w-3.5' /> Updated {formatDate(project.lastUpdated)}
-        </p>
-      </CardContent>
-    </Card>
+          <p className='text-muted-foreground flex-1 line-clamp-3'>{project.description}</p>
+
+          <ProjectProgress project={project} />
+
+          {project.lastUpdateDate && (
+            <div className='border-t pt-3 text-sm'>
+              <p className='flex items-center gap-1 text-xs text-muted-foreground'>
+                <CalendarDays className='h-3.5 w-3.5' /> Latest update · {formatDate(project.lastUpdateDate)}
+              </p>
+              <p className='font-medium mt-1 flex items-center justify-between gap-2'>
+                <span className='line-clamp-1'>{project.lastUpdateHeadline}</span>
+                <ChevronRight className='h-4 w-4 text-muted-foreground flex-shrink-0' />
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </Link>
   )
 }
 
 export default function ProjectsPage() {
+  const { data: projects, isLoading, isError } = useProjects()
   const [filter, setFilter] = useState<ProjectType | 'All'>('All')
   const visible =
-    filter === 'All' ? projects : projects.filter((p) => p.type === filter)
+    filter === 'All' ? projects ?? [] : (projects ?? []).filter((p) => p.type === filter)
 
   return (
     <div className='min-h-screen'>
@@ -100,7 +80,7 @@ export default function ProjectsPage() {
           </h1>
           <p className='max-w-2xl mx-auto text-lg text-muted-foreground'>
             Masjid land purchases, new construction and extensions currently
-            underway by the Jamiat. Your support helps complete them.
+            underway by the Jamiat. Follow their progress and support the work.
           </p>
         </div>
       </section>
@@ -121,7 +101,15 @@ export default function ProjectsPage() {
             ))}
           </div>
 
-          {visible.length === 0 ? (
+          {isLoading ? (
+            <div className='flex justify-center py-16'>
+              <Loader2 className='h-8 w-8 animate-spin text-primary' />
+            </div>
+          ) : isError ? (
+            <p className='text-center text-red-600 py-12'>
+              Could not load the projects. Please refresh the page.
+            </p>
+          ) : visible.length === 0 ? (
             <p className='text-center text-muted-foreground py-12'>
               No projects in this category right now.
             </p>
@@ -133,12 +121,7 @@ export default function ProjectsPage() {
             </div>
           )}
 
-          <div
-            className={cn(
-              'mt-16 max-w-3xl mx-auto rounded-xl p-8 text-center',
-              'bg-gradient-to-r from-[#004d40] to-[#00695c] text-white'
-            )}
-          >
+          <div className='mt-16 max-w-3xl mx-auto rounded-xl p-8 text-center bg-gradient-to-r from-[#004d40] to-[#00695c] text-white'>
             <HandHeart className='h-10 w-10 mx-auto mb-3' />
             <h2 className='text-2xl font-bold mb-2'>Support These Projects</h2>
             <p className='mb-6 text-gray-100'>
