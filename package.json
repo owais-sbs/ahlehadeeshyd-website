@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && NODE_ENV=production vite build --mode production",
-    "start": "NODE_ENV=production node dist/index.js",
+    "start": "vite preview --host 0.0.0.0 --port 5000",
     "check": "tsc"
   },
   "dependencies": {

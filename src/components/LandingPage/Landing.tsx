@@ -141,8 +141,6 @@ export default function Landing() {
         </div>
 
       </section>
-        {/* Donation section */}
-     
 {/* Donation section */}
 <section className='py-16 bg-gray-50'>
   <div className='container mx-auto px-4'>
@@ -175,7 +173,7 @@ export default function Landing() {
           <img 
             src={jamiatScanner} 
             alt="Jamiat QR Code" 
-            className='w-74 h-74 object-contain' 
+            className='w-64 h-64 object-contain' 
           />
         </div>
       </div>
@@ -198,7 +196,7 @@ export default function Landing() {
           <img 
             src={bailUlMaalScanner} 
             alt="Bait Ul Maal QR Code" 
-            className='w-74 h-74 object-contain' 
+            className='w-64 h-64 object-contain' 
           />
         </div>
       </div>
