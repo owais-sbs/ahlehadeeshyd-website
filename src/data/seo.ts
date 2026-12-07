@@ -50,6 +50,11 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     description:
       "Search the fatawa issued by Jamiat Ahle Hadees Hyderabad & Secunderabad on Salah, Zakat, Nikah, business and more, in the light of the Qur'an and Sunnah.",
   },
+  '/membership': {
+    title: `Become a Member | ${SITE.shortName}`,
+    description:
+      'Apply for membership of Jamiat Ahle Hadees Hyderabad & Secunderabad online, choose a monthly or yearly plan and get your membership ID card.',
+  },
   '/privacy-policy': {
     title: `Privacy Policy | ${SITE.shortName}`,
     description:

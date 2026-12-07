@@ -14,6 +14,7 @@ import Photos from './components/Gallery/Phots'
 import ProjectsPage from '@/pages/projects'
 import FatwaListPage from '@/pages/fatwa-list'
 import FatwaDetailPage from '@/pages/fatwa-detail'
+import MembershipPage from '@/pages/membership'
 
 function Router() {
   return (
@@ -24,6 +25,7 @@ function Router() {
       <Route path='/projects' component={ProjectsPage} />
       <Route path='/fatwa' component={FatwaListPage} />
       <Route path='/fatwa/:number' component={FatwaDetailPage} />
+      <Route path='/membership' component={MembershipPage} />
       <Route path='/privacy-policy' component={PrivacyPolicy} />
       <Route path='/terms-of-service' component={TermsOfService} />
       <Route component={NotFound} />
