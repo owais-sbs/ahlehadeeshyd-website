@@ -11,6 +11,7 @@ import Footer from '@/components/Layout/Footer'
 import Landing from './components/LandingPage/Landing'
 import Applicaiton from './components/ApplicationDesPage/Application'
 import Photos from './components/Gallery/Phots'
+import ProjectsPage from '@/pages/projects'
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path='/' component={Landing} />
       <Route path='/application' component={Applicaiton} />
       <Route path='/gallery' component={Photos} />
+      <Route path='/projects' component={ProjectsPage} />
       <Route path='/privacy-policy' component={PrivacyPolicy} />
       <Route path='/terms-of-service' component={TermsOfService} />
       <Route component={NotFound} />

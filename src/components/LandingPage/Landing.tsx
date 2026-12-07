@@ -1,10 +1,22 @@
 import { content } from '@/data/intro'
 import { motion } from 'framer-motion'
+import { useEffect } from 'react'
 
 import bailUlMaalScanner from '../../assets/donation-qr-codes/bait-ul-maal-scanner.jpeg'
 import jamiatScanner from '../../assets/donation-qr-codes/jamiat-scanner.jpg'
 
 export default function Landing() {
+  // Links such as /#donate (from the Projects page) scroll to that section
+  useEffect(() => {
+    if (!window.location.hash) return
+    const timer = setTimeout(() => {
+      document
+        .getElementById(window.location.hash.slice(1))
+        ?.scrollIntoView({ behavior: 'smooth' })
+    }, 100)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <div className='min-h-screen'>
       {/* Hero Section */}
@@ -142,7 +154,7 @@ export default function Landing() {
 
       </section>
 {/* Donation section */}
-<section className='py-16 bg-gray-50'>
+<section id='donate' className='py-16 bg-gray-50 scroll-mt-16'>
   <div className='container mx-auto px-4'>
     <div className='flex justify-center mb-6'>
       <content.donation.icon className='h-12 w-12 text-primary/80' />

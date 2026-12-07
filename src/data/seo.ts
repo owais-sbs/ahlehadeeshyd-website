@@ -40,6 +40,11 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     description:
       'Photos from the programs and community work of Jamiat Ahle Hadees Hyderabad & Secunderabad.',
   },
+  '/projects': {
+    title: `Current Projects | ${SITE.shortName}`,
+    description:
+      'Masjid land purchases, new construction and extension projects of Jamiat Ahle Hadees Hyderabad. See progress and support the work.',
+  },
   '/privacy-policy': {
     title: `Privacy Policy | ${SITE.shortName}`,
     description:
