@@ -1,0 +1,68 @@
+[
+  {
+    "number": "0001",
+    "title": "Sample fatwa about Salah",
+    "category": "Salah",
+    "question": "This is a sample question in the Salah category. The real question text from the Jamiat's records will appear here, exactly as it was asked.",
+    "answer": "This is a sample answer, used only to test the layout and search.\n\nThe real fatwa text will replace it once the Jamiat sends the data in the Excel template. Long answers keep their paragraphs and line breaks.",
+    "mufti": "Name of Mufti (Sample)",
+    "dateIssued": "2026-01-15",
+    "references": "References from the Qur'an and Hadith will appear here.",
+    "language": "English"
+  },
+  {
+    "number": "0002",
+    "title": "Sample fatwa about Zakat",
+    "category": "Zakat",
+    "question": "This is a sample question in the Zakat category. The real question text from the Jamiat's records will appear here, exactly as it was asked.",
+    "answer": "This is a sample answer, used only to test the layout and search.\n\nThe real fatwa text will replace it once the Jamiat sends the data in the Excel template. Long answers keep their paragraphs and line breaks.",
+    "mufti": "Name of Mufti (Sample)",
+    "dateIssued": "2026-02-15",
+    "references": "References from the Qur'an and Hadith will appear here.",
+    "language": "English"
+  },
+  {
+    "number": "0003",
+    "title": "Sample fatwa about fasting",
+    "category": "Sawm",
+    "question": "This is a sample question in the Sawm category. The real question text from the Jamiat's records will appear here, exactly as it was asked.",
+    "answer": "This is a sample answer, used only to test the layout and search.\n\nThe real fatwa text will replace it once the Jamiat sends the data in the Excel template. Long answers keep their paragraphs and line breaks.",
+    "mufti": "Name of Mufti (Sample)",
+    "dateIssued": "2026-03-15",
+    "references": "References from the Qur'an and Hadith will appear here.",
+    "language": "English"
+  },
+  {
+    "number": "0004",
+    "title": "Sample fatwa about Nikah",
+    "category": "Nikah",
+    "question": "This is a sample question in the Nikah category. The real question text from the Jamiat's records will appear here, exactly as it was asked.",
+    "answer": "This is a sample answer, used only to test the layout and search.\n\nThe real fatwa text will replace it once the Jamiat sends the data in the Excel template. Long answers keep their paragraphs and line breaks.",
+    "mufti": "Name of Mufti (Sample)",
+    "dateIssued": "2026-04-15",
+    "references": "References from the Qur'an and Hadith will appear here.",
+    "language": "English"
+  },
+  {
+    "number": "0005",
+    "title": "Sample fatwa about trade",
+    "category": "Business & Trade",
+    "question": "This is a sample question in the Business & Trade category. The real question text from the Jamiat's records will appear here, exactly as it was asked.",
+    "answer": "This is a sample answer, used only to test the layout and search.\n\nThe real fatwa text will replace it once the Jamiat sends the data in the Excel template. Long answers keep their paragraphs and line breaks.",
+    "mufti": "Name of Mufti (Sample)",
+    "dateIssued": "2026-05-15",
+    "references": "References from the Qur'an and Hadith will appear here.",
+    "language": "English"
+  },
+  {
+    "number": "0006",
+    "title": "Sample fatwa about Taharah",
+    "category": "Taharah",
+    "question": "This is a sample question in the Taharah category. The real question text from the Jamiat's records will appear here, exactly as it was asked.",
+    "answer": "This is a sample answer, used only to test the layout and search.\n\nThe real fatwa text will replace it once the Jamiat sends the data in the Excel template. Long answers keep their paragraphs and line breaks.",
+    "mufti": "Name of Mufti (Sample)",
+    "dateIssued": "2026-06-15",
+    "references": "References from the Qur'an and Hadith will appear here.",
+    "language": "English"
+  }
+]

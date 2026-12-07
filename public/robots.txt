@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ahlehadeeshyd.com/sitemap.xml
+Sitemap: https://ahlehadeeshyd.com/sitemap-fatwa.xml

@@ -45,6 +45,11 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     description:
       'Masjid land purchases, new construction and extension projects of Jamiat Ahle Hadees Hyderabad. See progress and support the work.',
   },
+  '/fatwa': {
+    title: `Fatawa: Search Islamic Rulings | ${SITE.shortName}`,
+    description:
+      "Search the fatawa issued by Jamiat Ahle Hadees Hyderabad & Secunderabad on Salah, Zakat, Nikah, business and more, in the light of the Qur'an and Sunnah.",
+  },
   '/privacy-policy': {
     title: `Privacy Policy | ${SITE.shortName}`,
     description:

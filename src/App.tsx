@@ -12,6 +12,8 @@ import Landing from './components/LandingPage/Landing'
 import Applicaiton from './components/ApplicationDesPage/Application'
 import Photos from './components/Gallery/Phots'
 import ProjectsPage from '@/pages/projects'
+import FatwaListPage from '@/pages/fatwa-list'
+import FatwaDetailPage from '@/pages/fatwa-detail'
 
 function Router() {
   return (
@@ -20,6 +22,8 @@ function Router() {
       <Route path='/application' component={Applicaiton} />
       <Route path='/gallery' component={Photos} />
       <Route path='/projects' component={ProjectsPage} />
+      <Route path='/fatwa' component={FatwaListPage} />
+      <Route path='/fatwa/:number' component={FatwaDetailPage} />
       <Route path='/privacy-policy' component={PrivacyPolicy} />
       <Route path='/terms-of-service' component={TermsOfService} />
       <Route component={NotFound} />
