@@ -37,9 +37,9 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+    <section id="features" className="site-section scroll-mt-16 bg-white">
+      <div className="site-container">
+        <div className="mb-6 text-center sm:mb-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Everything You Need to Stay Connected
           </h2>
@@ -48,7 +48,7 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {features.map((feature, index) => (
             <motion.div
               key={index}
@@ -58,7 +58,7 @@ export default function Features() {
               viewport={{ once: true }}
             >
               <Card className="h-full">
-                <CardContent className="p-6">
+                <CardContent className="p-4 sm:p-6">
                   <div className="text-primary mb-4">{feature.icon}</div>
                   <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
                   <p className="text-gray-600">{feature.description}</p>

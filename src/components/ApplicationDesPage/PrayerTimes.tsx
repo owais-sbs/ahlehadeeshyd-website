@@ -14,9 +14,9 @@ const prayers = [
 
 export default function PrayerTimes() {
   return (
-    <section className='py-24 bg-white'>
-      <div className='container mx-auto px-4'>
-        <div className='text-center mb-16'>
+    <section className='site-section bg-white'>
+      <div className='site-container'>
+        <div className='mb-6 text-center sm:mb-10'>
           <h2 className='text-3xl md:text-4xl font-bold mb-4'>
             Track Prayer Times
           </h2>
@@ -28,8 +28,8 @@ export default function PrayerTimes() {
 
         <div className='max-w-3xl mx-auto'>
           <Card className='bg-green-50'>
-            <CardContent className='p-6'>
-              <div className='grid md:grid-cols-5 gap-4'>
+            <CardContent className='p-3 sm:p-5'>
+              <div className='grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3'>
                 {prayers.map((prayer, index) => (
                   <motion.div
                     key={index}
@@ -37,23 +37,19 @@ export default function PrayerTimes() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    className='text-center p-4 bg-white rounded-lg shadow-sm'
+                    className='rounded-lg bg-white px-2 py-3 text-center shadow-sm sm:px-3'
                   >
                     <prayer.icon className='h-6 w-6 mx-auto mb-2 text-primary' />
                     <h3 className='font-semibold mb-1'>{prayer.name}</h3>
                     <p className='text-gray-600'>{prayer.time}</p>
                   </motion.div>
                 ))}
-                <a
-                  href='https://app.ahlehadeeshyd.com'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <Button className='bg-green-100 text-primary hover:bg-green-200'>
+                <Button className='col-span-full justify-self-center bg-green-100 text-primary hover:bg-green-200' asChild>
+                  <a href='https://app.ahlehadeeshyd.com' target='_blank' rel='noopener noreferrer'>
                     <MapPin className='h-4 w-4 mr-2' />
                     Open Web App
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </CardContent>
           </Card>

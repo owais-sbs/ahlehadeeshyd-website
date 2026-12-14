@@ -2,12 +2,12 @@ import { Card, CardContent } from '@/components/ui/card'
 
 export default function PrivacyPolicy() {
   return (
-    <div className='min-h-screen pt-8 pb-12 bg-gray-50'>
-      <div className='container mx-auto px-4'>
-        <Card className='max-w-4xl mx-auto'>
-          <CardContent className='p-8'>
+    <div className='site-section bg-gray-50'>
+      <div className='site-container max-w-3xl'>
+        <Card>
+          <CardContent className='p-4 sm:p-6 lg:p-8'>
             <h1 className='text-3xl font-bold mb-6'>Privacy Policy</h1>
-            <div className='prose max-w-none'>
+            <div className='prose max-w-none [overflow-wrap:anywhere]'>
               <p className='mb-4'>Last updated: February 8, 2025</p>
 
               <h2 className='text-xl font-semibold mt-8 mb-4'>
@@ -48,7 +48,7 @@ export default function PrivacyPolicy() {
                 If you have any questions about this Privacy Policy, please
                 contact us at:
               </p>
-              <p>Email: dev@ahlehadeeshyd.com</p>
+              <p>Email:  jamiateahlehadeeshyd@gmail.com</p>
             </div>
           </CardContent>
         </Card>
