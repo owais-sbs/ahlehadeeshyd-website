@@ -10,7 +10,6 @@ export const navLinks: NavLink[] = [
   { label: 'Projects', href: '/projects' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'About App', href: '/application' },
-  { label: 'Membership', href: '/membership' },
 ]
 
 export const APP_LOGIN_URL = 'https://app.ahlehadeeshyd.com/'

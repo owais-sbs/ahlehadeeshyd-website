@@ -8,43 +8,50 @@ import { PhotoPlaceholder, StatusBadge, TypeBadge } from '@/components/Projects/
 import { formatDate, formatINR } from '@/lib/format'
 import { useSeo } from '@/lib/seo'
 import { useProject } from '@/lib/projects-api'
-import { projectPercent, type ProjectWithUpdates, type ProjectUpdate } from '@/data/projects'
+import { fundingPercent, type ProjectWithUpdates, type ProjectUpdate } from '@/data/projects'
 import NotFound from '@/pages/not-found'
 
 function FundingCard({ project }: { project: ProjectWithUpdates }) {
-  const hasFunding = !!project.targetAmount
-  const fundedPercent = projectPercent(project)
-  const remaining = hasFunding
-    ? Math.max(0, project.targetAmount! - (project.raisedAmount ?? 0))
-    : 0
+  const { targetAmount, raisedAmount } = project
+  const hasFunding = targetAmount !== null && targetAmount > 0
+  const fundedPercent = hasFunding && raisedAmount !== null
+    ? fundingPercent(targetAmount, raisedAmount)
+    : null
 
   return (
     <Card className='rounded-2xl'>
-      <CardContent className='p-6 space-y-4'>
-        {hasFunding && (
+      <CardContent className='space-y-4 p-4 sm:p-6'>
+        {hasFunding && fundedPercent !== null && raisedAmount !== null && (
           <>
             <div>
               <p className='text-sm text-muted-foreground'>Funds raised</p>
               <p className='text-3xl font-bold text-primary'>
-                {formatINR(project.raisedAmount ?? 0)}
+                {formatINR(raisedAmount)}
               </p>
               <p className='text-sm text-muted-foreground'>
-                of {formatINR(project.targetAmount!)} target
+                of {formatINR(targetAmount)} target
               </p>
             </div>
-            <Progress value={fundedPercent ?? 0} className='h-2.5' />
-            <div className='flex justify-between text-sm'>
+            <Progress value={Math.min(100, fundedPercent)} className='h-2.5' />
+            <div className='flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm'>
               <span><b>{fundedPercent}%</b> funded</span>
               <span className='text-muted-foreground'>
-                {remaining > 0 ? `${formatINR(remaining)} to go` : 'Target reached'}
+                {targetAmount > raisedAmount ? `${formatINR(targetAmount - raisedAmount)} to go` : 'Target reached'}
               </span>
             </div>
           </>
         )}
 
+        {hasFunding && raisedAmount === null && (
+          <div>
+            <p className='text-sm text-muted-foreground'>Funding target</p>
+            <p className='text-3xl font-bold text-primary'>{formatINR(targetAmount)}</p>
+          </div>
+        )}
+
         {project.progressPercent !== null && (
           <div className={hasFunding ? 'border-t pt-4 space-y-2' : 'space-y-2'}>
-            <div className='flex justify-between text-sm'>
+            <div className='flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm'>
               <span>Work progress</span>
               <b>{project.progressPercent}%</b>
             </div>
@@ -52,7 +59,7 @@ function FundingCard({ project }: { project: ProjectWithUpdates }) {
           </div>
         )}
 
-        <Button className='w-full rounded-full' size='lg' asChild>
+        <Button className='h-auto min-h-11 w-full whitespace-normal rounded-full px-4 py-2' size='lg' asChild>
           <Link href='/#donate'>Support this project</Link>
         </Button>
         {project.lastUpdateDate && (
@@ -67,7 +74,7 @@ function FundingCard({ project }: { project: ProjectWithUpdates }) {
 
 function TimelineEntry({ update, isLatest }: { update: ProjectUpdate; isLatest: boolean }) {
   return (
-    <li className='relative pl-9 pb-8 last:pb-0'>
+    <li className='relative pb-6 pl-5 last:pb-0 sm:pb-8 sm:pl-8'>
       <span
         className={`absolute -left-[9px] top-1 h-4 w-4 rounded-full border-[3px] border-primary ${
           isLatest ? 'bg-primary' : 'bg-white'
@@ -80,7 +87,7 @@ function TimelineEntry({ update, isLatest }: { update: ProjectUpdate; isLatest: 
         {isLatest && <Badge className='bg-primary'>Latest</Badge>}
       </div>
       <Card className='mt-2'>
-        <CardContent className='p-5 space-y-3'>
+        <CardContent className='space-y-3 p-4 [overflow-wrap:anywhere] sm:p-5'>
           <h3 dir='auto' className='text-lg font-bold'>{update.headline}</h3>
           {update.details && (
             <p dir='auto' className='whitespace-pre-line leading-relaxed text-gray-700'>
@@ -102,14 +109,14 @@ function TimelineEntry({ update, isLatest }: { update: ProjectUpdate; isLatest: 
             </div>
           )}
           {update.photoUrls.length > 0 && (
-            <div className='grid grid-cols-2 sm:grid-cols-3 gap-2.5'>
+            <div className='grid grid-cols-2 gap-2.5 sm:grid-cols-3'>
               {update.photoUrls.map((url, i) => (
                 <a key={url} href={url} target='_blank' rel='noopener noreferrer'>
                   <img
                     src={url}
                     alt={`${update.headline}, photo ${i + 1}`}
                     loading='lazy'
-                    className='h-32 w-full object-cover rounded-lg hover:opacity-90 transition-opacity'
+                    className='aspect-square w-full rounded-lg object-cover hover:opacity-90 transition-opacity'
                   />
                 </a>
               ))}
@@ -152,8 +159,8 @@ export default function ProjectDetailPage() {
   if (!project) return <NotFound />
 
   return (
-    <div className='bg-gray-50 min-h-screen'>
-      <div className='container mx-auto px-4 py-8 max-w-6xl space-y-10'>
+    <div className='bg-gray-50'>
+      <div className='site-container space-y-6 py-6 sm:space-y-8 sm:py-8'>
         <Link
           href='/projects'
           className='inline-flex items-center gap-1 text-sm text-primary hover:underline'
@@ -161,35 +168,35 @@ export default function ProjectDetailPage() {
           <ArrowLeft className='h-4 w-4' /> All projects
         </Link>
 
-        <section className='flex flex-wrap gap-7 items-start'>
-          <div className='flex-[3_1_420px] min-w-0 space-y-4'>
+        <section className='grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8'>
+          <div className='min-w-0 space-y-4 [overflow-wrap:anywhere]'>
             {project.coverPhotoUrl ? (
               <img
                 src={project.coverPhotoUrl}
                 alt={project.title}
-                className='w-full h-72 md:h-80 object-cover rounded-2xl'
+                className='aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-video'
               />
             ) : (
-              <PhotoPlaceholder className='w-full h-72 md:h-80 rounded-2xl' label={project.title} />
+              <PhotoPlaceholder className='aspect-[4/3] w-full rounded-2xl sm:aspect-video' label={project.title} />
             )}
             <div className='flex flex-wrap gap-2'>
               <TypeBadge type={project.type} />
               <StatusBadge status={project.status} />
             </div>
-            <h1 className='text-3xl md:text-4xl font-bold text-primary'>{project.title}</h1>
+            <h1 className='text-2xl font-bold text-primary sm:text-3xl lg:text-4xl'>{project.title}</h1>
             {project.location && (
               <p className='flex items-center gap-1 text-muted-foreground'>
-                <MapPin className='h-4 w-4' /> {project.location}
+                <MapPin className='h-4 w-4 shrink-0' /> {project.location}
               </p>
             )}
             {project.description && (
-              <p dir='auto' className='text-lg leading-relaxed text-gray-700 whitespace-pre-line'>
+              <p dir='auto' className='whitespace-pre-line leading-relaxed text-gray-700 sm:text-lg'>
                 {project.description}
               </p>
             )}
           </div>
 
-          <aside className='flex-[2_1_300px] min-w-0'>
+          <aside className='min-w-0'>
             <FundingCard project={project} />
           </aside>
         </section>

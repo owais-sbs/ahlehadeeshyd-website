@@ -1,11 +1,9 @@
-// Small pieces shared by the public project pages and the admin screens.
-
 import { ImageIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
 import { formatINR } from '@/lib/format'
-import { projectPercent, type Project, type ProjectStatus } from '@/data/projects'
+import { fundingPercent, type Project, type ProjectStatus } from '@/data/projects'
 
 const statusStyles: Record<ProjectStatus, string> = {
   Planning: 'bg-amber-100 text-amber-900 hover:bg-amber-100',
@@ -38,31 +36,29 @@ export function PhotoPlaceholder({ className, label = 'Photo' }: { className?: s
 }
 
 /** "Funds raised 74% · ₹26,00,000 of ₹35,00,000", or "Work progress 70%". */
-export function ProjectProgress({
-  project,
-  size = 'md',
-}: {
+export function ProjectProgress({ project }: {
   project: Pick<Project, 'targetAmount' | 'raisedAmount' | 'progressPercent'>
-  size?: 'sm' | 'md'
 }) {
-  const percent = projectPercent(project)
+  const { targetAmount, raisedAmount, progressPercent } = project
+  const hasFunding = targetAmount !== null && targetAmount > 0
+  if (hasFunding && raisedAmount === null) {
+    return <p className='text-sm text-muted-foreground'>Funding target {formatINR(targetAmount)}</p>
+  }
+  const percent = hasFunding && raisedAmount !== null
+    ? fundingPercent(targetAmount, raisedAmount)
+    : progressPercent
   if (percent === null) return null
-  const hasFunding = !!project.targetAmount
   return (
     <div className='space-y-1.5'>
-      {size === 'md' && (
-        <div className='flex justify-between text-sm'>
-          <span className='font-medium'>{hasFunding ? 'Funds raised' : 'Work progress'}</span>
-          <span className='font-semibold text-primary'>{percent}%</span>
-        </div>
-      )}
-      <Progress value={percent} className={size === 'sm' ? 'h-1.5' : 'h-2'} />
-      {hasFunding ? (
-        <p className={cn('text-muted-foreground', size === 'sm' ? 'text-xs' : 'text-sm')}>
-          {formatINR(project.raisedAmount ?? 0)} of {formatINR(project.targetAmount!)}
+      <div className='flex justify-between text-sm'>
+        <span className='font-medium'>{hasFunding ? 'Funds raised' : 'Work progress'}</span>
+        <span className='font-semibold text-primary'>{percent}%</span>
+      </div>
+      <Progress value={Math.min(100, percent)} className='h-2' />
+      {hasFunding && raisedAmount !== null && (
+        <p className='text-sm text-muted-foreground'>
+          {formatINR(raisedAmount)} of {formatINR(targetAmount)}
         </p>
-      ) : (
-        size === 'sm' && <p className='text-xs text-muted-foreground'>Work progress {percent}%</p>
       )}
     </div>
   )

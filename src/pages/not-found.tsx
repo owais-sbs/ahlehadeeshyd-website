@@ -8,11 +8,11 @@ export default function NotFound() {
   useSeo({ title: 'Page Not Found', noIndex: true })
 
   return (
-    <div className='min-h-[60vh] w-full flex items-center justify-center bg-gray-50 py-12'>
-      <Card className='w-full max-w-md mx-4'>
+    <div className='site-container site-section flex items-center justify-center'>
+      <Card className='w-full max-w-md'>
         <CardContent className='pt-6'>
           <div className='flex mb-4 gap-2'>
-            <AlertCircle className='h-8 w-8 text-red-500' />
+            <AlertCircle className='h-8 w-8 shrink-0 text-red-500' />
             <h1 className='text-2xl font-bold text-gray-900'>Page Not Found</h1>
           </div>
           <p className='mt-4 text-sm text-gray-600'>

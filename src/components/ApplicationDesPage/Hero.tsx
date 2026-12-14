@@ -4,14 +4,14 @@ import { ArrowRight, ChevronDown } from 'lucide-react'
 
 export default function Hero() {
   return (
-    <section className='min-h-[90vh] pt-4 flex items-center bg-gradient-to-b from-green-50 to-white'>
-      <div className='container mx-auto px-4'>
-        <div className='grid lg:grid-cols-2 gap-12 text-center items-center'>
+    <section className='site-section bg-gradient-to-b from-green-50 to-white'>
+      <div className='site-container'>
+        <div className='grid items-center gap-8 text-center md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:text-left lg:gap-12'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className='space-y-8 max-w-2xl mx-auto lg:mx-0'
+            className='mx-auto max-w-xl space-y-5 md:mx-0 sm:space-y-6'
           >
             {/* Main Heading */}
             <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight'>
@@ -24,7 +24,7 @@ export default function Hero() {
             <p className='text-base sm:text-lg text-muted-foreground leading-relaxed'>
               Join thousands of Muslims in Hyderabad who use PrayerTrack to:
             </p>
-            <ul className='space-y-3 flex flex-col items-center text-muted-foreground'>
+            <ul className='mx-auto w-fit space-y-2 text-left text-muted-foreground md:mx-0'>
               <li className='flex items-center gap-2'>
                 <span className='text-primary'>✓</span>
                 Find nearest mosques and prayer times
@@ -43,10 +43,10 @@ export default function Hero() {
               </li>
             </ul>
             {/* CTA Buttons */}
-            <div className='flex flex-col  sm:flex-row gap-4 pt-6'>
+            <div className='flex flex-wrap justify-center gap-3 pt-2 md:justify-start'>
               <Button
                 size='lg'
-                className='text-base px-8 py-6 rounded-full hover:scale-105 transition-transform shadow-lg'
+                className='min-h-11 px-4 text-base sm:px-5 rounded-full hover:scale-105 transition-transform shadow-lg'
                 asChild
               >
                 <a
@@ -62,7 +62,7 @@ export default function Hero() {
               <Button
                 size='lg'
                 variant='outline'
-                className='text-base px-8 py-6 rounded-full hover:bg-primary/5'
+                className='min-h-11 px-4 text-base sm:px-5 rounded-full hover:bg-primary/5'
                 onClick={() =>
                   document
                     .getElementById('features')
@@ -81,7 +81,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className='relative'
           >
-            <div className='relative mx-auto w-full max-w-[300px] aspect-[9/19.5] bg-white rounded-[3rem] border-8 border-gray-900 p-2'>
+            <div className='relative mx-auto w-full max-w-[17rem] aspect-[9/17] sm:max-w-[18.75rem] sm:aspect-[9/19.5] bg-white rounded-[3rem] border-8 border-gray-900 p-2'>
               <div className='absolute inset-0 rounded-[2.5rem] overflow-hidden'>
                 <div className='h-full overflow-y-auto'>
                   {/* Today Section */}
@@ -104,26 +104,26 @@ export default function Hero() {
                       رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي *
                       وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي * يَفْقَهُوا قَوْلِي
                     </p>
-                    <div className='flex gap-2 mb-4'>
+                    <div className='mb-4 flex flex-wrap gap-1.5'>
                       <Button
                         size='sm'
                         variant='outline'
-                        className='bg-green-50'
+                        className='bg-green-50 px-2'
                       >
                         English
                       </Button>
-                      <Button size='sm' variant='outline'>
+                      <Button size='sm' variant='outline' className='px-2'>
                         Urdu
                       </Button>
-                      <Button size='sm' variant='outline'>
+                      <Button size='sm' variant='outline' className='px-2'>
                         Roman
                       </Button>
                     </div>
                   </div>
 
                   {/* Feature Cards */}
-                  <div className='grid grid-cols-2 gap-4 p-4'>
-                    <div className='bg-green-50 p-4 rounded-lg text-center'>
+                  <div className='grid grid-cols-2 gap-2 p-3 sm:gap-3'>
+                    <div className='bg-green-50 p-2 rounded-lg text-center sm:p-3'>
                       <div className='bg-green-100 rounded-lg p-3 mb-2'>
                         <span className='text-2xl'>📍</span>
                       </div>
@@ -132,7 +132,7 @@ export default function Hero() {
                         Find and track local mosques
                       </p>
                     </div>
-                    <div className='bg-purple-50 p-4 rounded-lg text-center'>
+                    <div className='bg-purple-50 p-2 rounded-lg text-center sm:p-3'>
                       <div className='bg-purple-100 rounded-lg p-3 mb-2'>
                         <span className='text-2xl'>📖</span>
                       </div>
@@ -141,7 +141,7 @@ export default function Hero() {
                         Learn & Memorize Quranic Duas
                       </p>
                     </div>
-                    <div className='bg-blue-50 p-4 rounded-lg text-center'>
+                    <div className='bg-blue-50 p-2 rounded-lg text-center sm:p-3'>
                       <div className='bg-blue-100 rounded-lg p-3 mb-2'>
                         <span className='text-2xl'>📅</span>
                       </div>
@@ -150,7 +150,7 @@ export default function Hero() {
                         Discover Islamic programs
                       </p>
                     </div>
-                    <div className='bg-pink-50 p-4 rounded-lg text-center'>
+                    <div className='bg-pink-50 p-2 rounded-lg text-center sm:p-3'>
                       <div className='bg-pink-100 rounded-lg p-3 mb-2'>
                         <span className='text-2xl'>⭐</span>
                       </div>

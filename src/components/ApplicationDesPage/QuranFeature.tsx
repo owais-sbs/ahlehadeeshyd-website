@@ -16,8 +16,8 @@ const authors = [
 ]
 export default function QuranFeature() {
   return (
-    <section id='quran' className='py-24 bg-white'>
-      <div className='container mx-auto px-4'>
+    <section id='quran' className='site-section bg-white'>
+      <div className='site-container'>
         <div className='max-w-4xl mx-auto text-center'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -31,10 +31,10 @@ export default function QuranFeature() {
               and Urdu
             </p>
 
-            <div className='grid md:grid-cols-2 gap-6 mb-12'>
+            <div className='mb-6 grid gap-4 sm:mb-10 sm:grid-cols-2'>
               {authors.map((author, index) => (
                 <Card key={index} className='flex flex-col h-full'>
-                  <CardContent className='p-6 flex flex-col h-full'>
+                  <CardContent className='flex h-full flex-col p-4 sm:p-6'>
                     <div className='flex-grow'>
                       <h3 className='text-xl font-semibold mb-3'>
                         {author.translation}

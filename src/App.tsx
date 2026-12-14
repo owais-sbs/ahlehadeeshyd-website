@@ -1,7 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { Switch, Route, Redirect, useLocation } from 'wouter'
+import { Switch, Route } from 'wouter'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { Loader2 } from 'lucide-react'
 import { queryClient } from './lib/queryClient'
 import { RouteSeo } from './lib/seo'
 import { Toaster } from '@/components/ui/toaster'
@@ -17,37 +15,7 @@ import ProjectsPage from '@/pages/projects'
 import ProjectDetailPage from '@/pages/project-detail'
 import FatwaListPage from '@/pages/fatwa-list'
 import FatwaDetailPage from '@/pages/fatwa-detail'
-import MembershipPage from '@/pages/membership'
-
-// Admin pages load only when someone opens /admin, so visitors don't download them
-const AdminLogin = lazy(() => import('@/pages/admin/login'))
-const AdminProjects = lazy(() => import('@/pages/admin/projects-list'))
-const AdminProjectForm = lazy(() => import('@/pages/admin/project-form'))
-const AdminUpdateForm = lazy(() => import('@/pages/admin/update-form'))
-
-function AdminRouter() {
-  return (
-    <Suspense
-      fallback={
-        <div className='min-h-screen flex items-center justify-center'>
-          <Loader2 className='h-8 w-8 animate-spin text-primary' />
-        </div>
-      }
-    >
-      <Switch>
-        <Route path='/admin/login' component={AdminLogin} />
-        <Route path='/admin/projects' component={AdminProjects} />
-        <Route path='/admin/projects/new' component={AdminProjectForm} />
-        <Route path='/admin/projects/:id/edit' component={AdminProjectForm} />
-        <Route path='/admin/projects/:id/updates/new' component={AdminUpdateForm} />
-        <Route path='/admin/projects/:id/updates/:updateId/edit' component={AdminUpdateForm} />
-        <Route>
-          <Redirect to='/admin/projects' />
-        </Route>
-      </Switch>
-    </Suspense>
-  )
-}
+import AdminLoginPage from '@/pages/admin-login'
 
 function Router() {
   return (
@@ -59,7 +27,6 @@ function Router() {
       <Route path='/projects/:id' component={ProjectDetailPage} />
       <Route path='/fatwa' component={FatwaListPage} />
       <Route path='/fatwa/:number' component={FatwaDetailPage} />
-      <Route path='/membership' component={MembershipPage} />
       <Route path='/privacy-policy' component={PrivacyPolicy} />
       <Route path='/terms-of-service' component={TermsOfService} />
       <Route component={NotFound} />
@@ -68,24 +35,23 @@ function Router() {
 }
 
 function App() {
-  const [location] = useLocation()
-  const isAdmin = location === '/admin' || location.startsWith('/admin/')
-
   return (
     <QueryClientProvider client={queryClient}>
       {/* RouteSeo must stay before the routers so page-level useSeo() can override it */}
       <RouteSeo />
-      {isAdmin ? (
-        <AdminRouter />
-      ) : (
-        <>
-          <Navbar />
-          <main>
-            <Router />
-          </main>
-          <Footer />
-        </>
-      )}
+      <Switch>
+        <Route path='/admin' component={AdminLoginPage} />
+        <Route path='/admin/login' component={AdminLoginPage} />
+        <Route>
+          <div className='flex min-h-dvh flex-col'>
+            <Navbar />
+            <main className='min-w-0 flex-1'>
+              <Router />
+            </main>
+            <Footer />
+          </div>
+        </Route>
+      </Switch>
       <Toaster />
     </QueryClientProvider>
   )

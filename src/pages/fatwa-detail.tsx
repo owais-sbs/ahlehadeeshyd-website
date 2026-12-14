@@ -57,8 +57,8 @@ export default function FatwaDetailPage() {
   if (!fatwa) return <NotFound />
 
   return (
-    <div className='bg-gray-50 py-10 min-h-screen'>
-      <div className='container mx-auto px-4 max-w-3xl'>
+    <div className='bg-gray-50 py-6 sm:py-10'>
+      <div className='site-container max-w-3xl'>
         <Link
           href='/fatwa'
           className='inline-flex items-center gap-1 text-sm text-primary hover:underline mb-6'
@@ -67,7 +67,7 @@ export default function FatwaDetailPage() {
         </Link>
 
         <Card>
-          <CardContent className='p-6 md:p-10'>
+          <CardContent className='p-4 [overflow-wrap:anywhere] sm:p-6 lg:p-8'>
             <div className='flex flex-wrap items-center gap-2 mb-4'>
               <Link href={`/fatwa?category=${encodeURIComponent(fatwa.category)}`}>
                 <Badge variant='outline' className='border-primary/40 text-primary cursor-pointer'>
@@ -141,7 +141,7 @@ export default function FatwaDetailPage() {
             <h2 className='text-xl font-semibold mb-4'>More on {fatwa.category}</h2>
             <div className='space-y-3'>
               {related.map((f) => (
-                <Link key={f.number} href={`/fatwa/${encodeURIComponent(f.number)}`}>
+                <Link className='block' key={f.number} href={`/fatwa/${encodeURIComponent(f.number)}`}>
                   <Card className='cursor-pointer hover:shadow-md hover:border-primary/40 transition-all'>
                     <CardContent className='p-4'>
                       <p className='text-xs text-muted-foreground mb-1'>Fatwa No. {f.number}</p>

@@ -8,65 +8,61 @@ const CONTACT_EMAIL = 'jamiateahlehadeeshyd@gmail.com'
 
 const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
-  { label: 'Terms Of Service', href: '/terms-of-service' },
+  { label: 'Terms of Service', href: '/terms-of-service' },
 ]
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className='bg-gradient-to-b from-[#004d40] to-[#00695c] text-gray-100 py-12'>
-      <div className='container mx-auto px-4'>
-        <div className='grid md:grid-cols-3 gap-8 mb-8'>
-          {/* Get In Touch */}
-          <div>
-            <div className='flex items-center gap-3 mb-4'>
+    <footer className='border-t border-white/10 bg-[#004d40] text-white'>
+      <div className='site-container'>
+        <div className='grid gap-6 py-7 sm:grid-cols-2 sm:gap-8 sm:py-9 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]'>
+          <div className='min-w-0'>
+            <Link href='/' className='mb-4 inline-flex max-w-full items-center gap-3 font-semibold leading-snug hover:underline'>
               <img
                 src={SITE.logo}
-                alt='Jamiat Ahle Hadees logo'
-                className='h-12 w-auto bg-white rounded-md p-1'
+                alt=''
+                className='h-10 w-12 shrink-0 rounded-md bg-white object-contain p-1'
               />
-              <h3 className='font-semibold text-white'>Get In Touch</h3>
-            </div>
-            <div className='space-y-3'>
-              <div className='flex items-start gap-3'>
-                <MapPin className='h-5 w-5 text-green-500 mt-1 flex-shrink-0' />
+              <span className='max-w-64'>{SITE.name}</span>
+            </Link>
+            <address className='space-y-2 text-sm not-italic leading-relaxed text-emerald-50/90'>
+              <div className='flex items-start gap-2.5'>
+                <MapPin aria-hidden='true' className='mt-0.5 h-4 w-4 shrink-0 text-emerald-300' />
                 <span>
                   Masjid-E-Mohammadia Langer House, Langer House, Hyderabad
                 </span>
               </div>
-              <div className='flex items-center gap-3'>
-                <Mail className='h-5 w-5 text-green-500 flex-shrink-0' />
-                <a href={`mailto:${CONTACT_EMAIL}`} className='hover:text-white break-all'>
+              <div className='flex items-start gap-2.5'>
+                <Mail aria-hidden='true' className='mt-0.5 h-4 w-4 shrink-0 text-emerald-300' />
+                <a href={`mailto:${CONTACT_EMAIL}`} className='[overflow-wrap:anywhere] hover:underline'>
                   {CONTACT_EMAIL}
                 </a>
               </div>
-            </div>
+            </address>
           </div>
 
-          {/* Quick Menu */}
-          <div>
-            <h3 className='font-semibold text-white mb-4'>Quick Menu</h3>
-            <ul className='space-y-2'>
-              {[...navLinks, ...legalLinks].map((link) => (
+          <nav aria-label='Footer navigation'>
+            <h2 className='mb-2 text-sm font-semibold'>Explore</h2>
+            <ul className='grid max-w-xs grid-cols-2 gap-x-4 text-sm text-emerald-50/90'>
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className='hover:text-white flex items-center gap-2'
+                    className='inline-flex min-h-9 items-center py-1 hover:underline'
                   >
-                    <span className='text-green-500'>›</span>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Follow us: shown once at least one link is filled in src/data/social.ts */}
           {socialLinks.length > 0 && (
             <div>
-              <h3 className='font-semibold text-white mb-4'>Follow Us</h3>
-              <div className='flex flex-wrap gap-3'>
+              <h2 className='mb-3 text-sm font-semibold'>Follow us</h2>
+              <div className='flex flex-wrap gap-2'>
                 {socialLinks.map((social) => (
                   <a
                     key={social.name}
@@ -75,9 +71,9 @@ export default function Footer() {
                     rel='noopener noreferrer'
                     aria-label={social.name}
                     title={social.name}
-                    className='h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors'
+                    className='flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20'
                   >
-                    <social.icon className='h-5 w-5' />
+                    <social.icon aria-hidden='true' className='h-4 w-4' />
                   </a>
                 ))}
               </div>
@@ -85,11 +81,21 @@ export default function Footer() {
           )}
         </div>
 
-        {/* Copyright */}
-        <div className='text-center pt-8 border-t border-white/20'>
-          <p className='text-sm'>
+        <div className='flex flex-col gap-1 border-t border-white/20 py-3 text-xs text-emerald-50/90 lg:flex-row lg:items-center lg:justify-between lg:gap-6'>
+          <p className='py-1 leading-relaxed'>
             © {year} {SITE.name}. All rights reserved.
           </p>
+          <nav aria-label='Legal'>
+            <ul className='flex flex-wrap gap-x-4'>
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className='inline-flex min-h-9 items-center whitespace-nowrap py-1 hover:underline'>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/format'
 import { FATWA_CATEGORIES, searchFatwas, useFatwas } from '@/data/fatwa'
 
 const PAGE_SIZE = 20
+const categories = ['All', ...FATWA_CATEGORIES]
 
 function readParam(name: string) {
   return new URLSearchParams(window.location.search).get(name) ?? ''
@@ -42,12 +43,12 @@ export default function FatwaListPage() {
   }, [fatwas])
 
   return (
-    <div className='min-h-screen'>
-      <section className='py-16 bg-gradient-to-b from-green-50 to-white'>
-        <div className='container mx-auto px-4 text-center'>
-          <BookOpenCheck className='h-14 w-14 text-primary/80 mx-auto mb-4' />
-          <h1 className='text-4xl md:text-5xl font-bold text-primary mb-4'>Fatawa</h1>
-          <p className='max-w-2xl mx-auto text-lg text-muted-foreground mb-8'>
+    <div>
+      <section className='bg-gradient-to-b from-green-50 to-white pb-8 pt-9 sm:pb-10 sm:pt-12'>
+        <div className='site-container text-center'>
+          <BookOpenCheck className='mx-auto mb-4 h-10 w-10 text-primary/80 sm:h-12 sm:w-12' />
+          <h1 className='mb-3 text-3xl font-bold text-primary sm:text-4xl lg:text-5xl'>Fatawa</h1>
+          <p className='mx-auto mb-6 max-w-2xl text-muted-foreground sm:text-lg'>
             Search the fatawa issued by Jamiat Ahle Hadees Hyderabad &amp;
             Secunderabad, in the light of the Qur'an and Sunnah.
           </p>
@@ -58,17 +59,17 @@ export default function FatwaListPage() {
               type='search'
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder='Search by keyword or fatwa number, e.g. "zakat gold"'
+              placeholder='Search keyword or number'
               aria-label='Search fatawa'
               dir='auto'
-              className='h-12 pl-12 pr-12 rounded-full text-base shadow-sm'
+              className='h-12 rounded-full pl-11 pr-11 text-base shadow-sm [&::-webkit-search-cancel-button]:hidden'
             />
             {query && (
               <button
                 type='button'
                 onClick={() => setQuery('')}
                 aria-label='Clear search'
-                className='absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground'
+                className='absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground'
               >
                 <X className='h-5 w-5' />
               </button>
@@ -77,18 +78,31 @@ export default function FatwaListPage() {
         </div>
       </section>
 
-      <section className='pb-16'>
-        <div className='container mx-auto px-4 max-w-4xl'>
-          {/* Categories */}
-          <div className='flex flex-wrap justify-center gap-2 mb-8'>
-            {['All', ...FATWA_CATEGORIES].map((cat) => {
+      <section className='pb-10 sm:pb-14'>
+        <div className='site-container max-w-4xl'>
+          <div className='mb-5 flex items-center gap-3 sm:hidden'>
+            <label htmlFor='fatwa-category' className='text-sm font-medium'>Category</label>
+            <select
+              id='fatwa-category'
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+              className='min-h-11 min-w-0 flex-1 rounded-lg border bg-background px-3 text-base'
+            >
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
+          <div className='mb-8 hidden flex-wrap justify-center gap-2 sm:flex'>
+            {categories.map((cat) => {
               const count = cat === 'All' ? fatwas?.length : counts[cat]
               return (
                 <Button
                   key={cat}
                   size='sm'
                   variant={category === cat ? 'default' : 'outline'}
-                  className='rounded-full'
+                  className='min-h-10 rounded-full'
+                  aria-pressed={category === cat}
                   onClick={() => setCategory(cat)}
                 >
                   {cat}
@@ -123,10 +137,10 @@ export default function FatwaListPage() {
               ) : (
                 <div className='space-y-3'>
                   {results.slice(0, shown).map((f) => (
-                    <Link key={f.number} href={`/fatwa/${encodeURIComponent(f.number)}`}>
+                    <Link className='block' key={f.number} href={`/fatwa/${encodeURIComponent(f.number)}`}>
                       <Card className='cursor-pointer hover:shadow-md hover:border-primary/40 transition-all'>
-                        <CardContent className='p-5 flex items-start gap-4'>
-                          <div className='flex-1 min-w-0'>
+                        <CardContent className='flex items-start gap-3 p-4 sm:gap-4 sm:p-5'>
+                          <div className='min-w-0 flex-1 [overflow-wrap:anywhere]'>
                             <div className='flex flex-wrap items-center gap-2 mb-2'>
                               <Badge variant='outline' className='border-primary/40 text-primary'>
                                 {f.category}
@@ -155,7 +169,7 @@ export default function FatwaListPage() {
                 <div className='flex justify-center mt-8'>
                   <Button
                     variant='outline'
-                    className='rounded-full'
+                    className='min-h-10 rounded-full'
                     onClick={() => setShown((n) => n + PAGE_SIZE)}
                   >
                     Show more

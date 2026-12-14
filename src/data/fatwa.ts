@@ -38,7 +38,16 @@ export const FATWA_CATEGORIES = [
 export const FATWA_DATA_URL = '/data/fatwas.json'
 
 export function useFatwas() {
-  return useQuery<Fatwa[]>({ queryKey: [FATWA_DATA_URL] })
+  return useQuery({
+    queryKey: [FATWA_DATA_URL],
+    async queryFn({ signal }): Promise<Fatwa[]> {
+      const response = await fetch(FATWA_DATA_URL, { credentials: 'omit', signal })
+      if (!response.ok) throw new Error('Could not load the fatawa')
+      const fatwas = await response.json()
+      if (!Array.isArray(fatwas)) throw new Error('Invalid fatawa data')
+      return fatwas
+    },
+  })
 }
 
 // Arabic and Urdu keyboards type some letters differently (ك/ک, ي/ی, ة/ۃ...)

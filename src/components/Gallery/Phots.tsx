@@ -20,14 +20,14 @@ const images: ImageItem[] = [
 
 const Photos: React.FC = () => {
   return (
-    <div className='container mx-auto px-4 py-12'>
+    <div className='site-container site-section'>
       <h1 className='text-3xl md:text-4xl font-bold text-primary text-center mb-2'>
         Gallery
       </h1>
       <p className='text-center text-muted-foreground mb-10'>
         Moments from our programs and community work
       </p>
-      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
+      <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
         {images.map((image) => (
           <div
             key={image.src}
@@ -37,7 +37,7 @@ const Photos: React.FC = () => {
               src={image.src}
               alt={image.alt}
               loading='lazy'
-              className='w-full h-64 object-cover hover:scale-105 transition-transform duration-300'
+              className='aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-105'
             />
           </div>
         ))}

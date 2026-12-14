@@ -23,9 +23,17 @@ export const DEFAULT_SEO: SeoEntry = {
     "Jamiat Ahle Hadees Hyderabad & Secunderabad, a branch of Markazi Jamiat Ahle Hadees Hind, promoting the teachings of the Qur'an and Sunnah.",
 }
 
+const ADMIN_SEO: SeoEntry = {
+  title: `Admin sign in | ${SITE.shortName}`,
+  description: 'Sign in to Prayer Track to manage masjid projects.',
+  noIndex: true,
+}
+
 // Keyed by route path. Pages with dynamic content (e.g. a single fatwa)
 // set their own title with the useSeo() hook.
 export const PAGE_SEO: Record<string, SeoEntry> = {
+  '/admin': ADMIN_SEO,
+  '/admin/login': ADMIN_SEO,
   '/': {
     title: `${SITE.name} | Qur'an & Sunnah`,
     description: DEFAULT_SEO.description,
@@ -49,11 +57,6 @@ export const PAGE_SEO: Record<string, SeoEntry> = {
     title: `Fatawa: Search Islamic Rulings | ${SITE.shortName}`,
     description:
       "Search the fatawa issued by Jamiat Ahle Hadees Hyderabad & Secunderabad on Salah, Zakat, Nikah, business and more, in the light of the Qur'an and Sunnah.",
-  },
-  '/membership': {
-    title: `Become a Member | ${SITE.shortName}`,
-    description:
-      'Apply for membership of Jamiat Ahle Hadees Hyderabad & Secunderabad online, choose a monthly or yearly plan and get your membership ID card.',
   },
   '/privacy-policy': {
     title: `Privacy Policy | ${SITE.shortName}`,

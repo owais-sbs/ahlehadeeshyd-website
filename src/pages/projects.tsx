@@ -15,20 +15,20 @@ import { PROJECT_TYPES, type Project, type ProjectType } from '@/data/projects'
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link href={`/projects/${project.id}`}>
+    <Link href={`/projects/${project.id}`} className='block min-w-0 rounded-lg'>
       <Card className='overflow-hidden flex flex-col h-full cursor-pointer hover:shadow-md hover:border-primary/40 transition-all'>
         {project.coverPhotoUrl ? (
           <img
             src={project.coverPhotoUrl}
             alt={project.title}
             loading='lazy'
-            className='h-48 w-full object-cover'
+            className='aspect-video w-full object-cover'
           />
         ) : (
-          <PhotoPlaceholder className='h-48 w-full' label={project.title} />
+          <PhotoPlaceholder className='aspect-video w-full' label={project.title} />
         )}
 
-        <CardContent className='p-6 flex flex-col flex-1 gap-4'>
+        <CardContent className='flex flex-1 flex-col gap-4 p-4 [overflow-wrap:anywhere] sm:p-5'>
           <div className='flex flex-wrap gap-2'>
             <TypeBadge type={project.type} />
             <StatusBadge status={project.status} />
@@ -36,9 +36,13 @@ function ProjectCard({ project }: { project: Project }) {
 
           <div>
             <h2 className='text-xl font-semibold text-primary mb-1'>{project.title}</h2>
+            {project.mosqueName && (
+              <p className='mb-1 text-sm font-medium'>{project.mosqueName}</p>
+            )}
             {project.location && (
-              <p className='flex items-center gap-1 text-sm text-muted-foreground'>
-                <MapPin className='h-4 w-4' /> {project.location}
+              <p className='flex items-start gap-1 text-sm text-muted-foreground'>
+                <MapPin aria-hidden='true' className='mt-0.5 h-4 w-4 shrink-0' />
+                <span className='min-w-0'>{project.location}</span>
               </p>
             )}
           </div>
@@ -71,29 +75,30 @@ export default function ProjectsPage() {
     filter === 'All' ? projects ?? [] : (projects ?? []).filter((p) => p.type === filter)
 
   return (
-    <div className='min-h-screen'>
-      <section className='py-16 bg-gradient-to-b from-green-50 to-white'>
-        <div className='container mx-auto px-4 text-center'>
-          <Building2 className='h-14 w-14 text-primary/80 mx-auto mb-4' />
-          <h1 className='text-4xl md:text-5xl font-bold text-primary mb-4'>
+    <div>
+      <section className='bg-gradient-to-b from-green-50 to-white pb-8 pt-9 sm:pb-10 sm:pt-12'>
+        <div className='site-container text-center'>
+          <Building2 className='mx-auto mb-4 h-10 w-10 text-primary/80 sm:h-12 sm:w-12' />
+          <h1 className='mb-3 text-3xl font-bold text-primary sm:text-4xl lg:text-5xl'>
             Current Projects
           </h1>
-          <p className='max-w-2xl mx-auto text-lg text-muted-foreground'>
+          <p className='mx-auto max-w-2xl text-muted-foreground sm:text-lg'>
             Masjid land purchases, new construction and extensions currently
             underway by the Jamiat. Follow their progress and support the work.
           </p>
         </div>
       </section>
 
-      <section className='pb-16'>
-        <div className='container mx-auto px-4'>
-          <div className='flex flex-wrap justify-center gap-2 mb-10'>
+      <section className='pb-10 sm:pb-14'>
+        <div className='site-container'>
+          <div className='mb-6 flex flex-wrap justify-center gap-2 sm:mb-8'>
             {(['All', ...PROJECT_TYPES] as const).map((type) => (
               <Button
                 key={type}
                 size='sm'
                 variant={filter === type ? 'default' : 'outline'}
-                className='rounded-full'
+                className='min-h-10 rounded-full'
+                aria-pressed={filter === type}
                 onClick={() => setFilter(type)}
               >
                 {type}
@@ -111,17 +116,17 @@ export default function ProjectsPage() {
             </p>
           ) : visible.length === 0 ? (
             <p className='text-center text-muted-foreground py-12'>
-              No projects in this category right now.
+              {filter === 'All' ? 'No published projects yet.' : 'No projects in this category right now.'}
             </p>
           ) : (
-            <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-6'>
+            <div className='mx-auto grid max-w-sm gap-4 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
               {visible.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}
             </div>
           )}
 
-          <div className='mt-16 max-w-3xl mx-auto rounded-xl p-8 text-center bg-gradient-to-r from-[#004d40] to-[#00695c] text-white'>
+          <div className='mx-auto mt-10 max-w-3xl rounded-xl p-5 text-center sm:mt-14 sm:p-8 bg-gradient-to-r from-[#004d40] to-[#00695c] text-white'>
             <HandHeart className='h-10 w-10 mx-auto mb-3' />
             <h2 className='text-2xl font-bold mb-2'>Support These Projects</h2>
             <p className='mb-6 text-gray-100'>
