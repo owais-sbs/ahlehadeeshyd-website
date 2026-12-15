@@ -13,15 +13,13 @@ export interface SocialLink {
   icon: IconType
 }
 
-// ⚠️ TEMPORARY placeholder links using the handle "ahlehadeeshyd".
-// Replace each url with the Jamiat's real official link once received.
 // An icon is only shown when its url is filled in; set url to '' to hide one.
 const ALL_SOCIAL_LINKS: SocialLink[] = [
-  { name: 'Facebook', url: 'https://www.facebook.com/ahlehadeeshyd', icon: FaFacebookF },
-  { name: 'YouTube', url: 'https://www.youtube.com/@ahlehadeeshyd', icon: FaYoutube },
-  { name: 'Instagram', url: 'https://www.instagram.com/ahlehadeeshyd', icon: FaInstagram },
-  { name: 'WhatsApp', url: 'https://whatsapp.com/channel/ahlehadeeshyd', icon: FaWhatsapp },
-  { name: 'X (Twitter)', url: 'https://x.com/ahlehadeeshyd', icon: FaXTwitter },
+  { name: 'Facebook', url: 'https://www.facebook.com/JamiatAhlehadeesOfficialHydSec', icon: FaFacebookF },
+  { name: 'YouTube', url: 'https://www.youtube.com/@jamiatahlehadeesofficialhydsec', icon: FaYoutube },
+  { name: 'Instagram', url: 'https://www.instagram.com/jamiatahlehadees', icon: FaInstagram },
+  { name: 'WhatsApp', url: 'https://wa.me/919963709427', icon: FaWhatsapp },
+  { name: 'X (Twitter)', url: 'https://x.com/Jahhydsec_2004', icon: FaXTwitter },
 ]
 
 export const socialLinks = ALL_SOCIAL_LINKS.filter((link) => link.url !== '')
