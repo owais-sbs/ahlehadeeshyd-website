@@ -1,22 +1,9 @@
-# Adding fatawa to the website
+# Publishing fatawa
 
-The fatawa are stored in `public/data/fatwas.json`. Nobody needs to edit it by hand.
+Sign in to Prayer Track as a super admin. Open **Admin → Fatawa**, choose **Add fatwa** or **Edit**, then select **Save and publish**. The saved entry appears on the public website the next time it loads the collection. Use `Fatwa-Template.xlsx` to collect records for entry in the editor if needed.
 
-1. Send `docs/Fatwa-Template.xlsx` to the Jamiat. They fill in one fatwa per row.
-2. When it comes back, open it in Excel and go to **File → Save As → CSV UTF-8 (Comma delimited)**.
-   Save only the **Fatawa** sheet.
-3. Run:
+## Deployment
 
-   ```bash
-   node scripts/import-fatwas.mjs path/to/fatawa.csv
-   ```
+Apply `server/migrations/002_fatwas.sql` and deploy the Prayer Track API before switching the public site to it. Route the exact CloudFront paths `/data/fatwas.json` and `/sitemap-fatwa.xml` to the existing Prayer Track API origin. Allow GET and HEAD, select `CachingDisabled`, and associate `deploy/fatawa-origin-rewrite.js` as a published viewer-request CloudFront Function on both behaviors. The function maps those URLs to the public collection and sitemap endpoints.
 
-   The script checks every row first. If anything is wrong (empty required field,
-   unknown category, bad date, duplicate number), it prints the row numbers and writes nothing.
-4. Commit the updated `public/data/fatwas.json` and `public/sitemap-fatwa.xml`, then deploy.
-
-To add a new category, add it to `FATWA_CATEGORIES` in `src/data/fatwa.ts`,
-to `CATEGORIES` in `scripts/import-fatwas.mjs`, and to the **Lists** sheet of the template.
-
-When the backend is ready, the same JSON shape can be served from an API instead:
-change `FATWA_DATA_URL` in `src/data/fatwa.ts`.
+After CloudFront reports the change deployed, run the landing site workflow and verify that both URLs respond with `Cache-Control: no-store`. The landing site workflow checks that a published entry opens at its public URL and appears in the sitemap.

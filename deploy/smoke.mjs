@@ -13,9 +13,13 @@ async function request(path, status, type) {
   return response
 }
 
-for (const path of ['/', '/projects', '/fatwa/0001', '/admin/login']) {
+async function verifyPage(path) {
   const response = await request(path, 200, 'text/html')
   assert.equal(await response.text(), index, path + ' did not return the deployed build')
+}
+
+for (const path of ['/', '/projects', '/fatwa', '/admin/login']) {
+  await verifyPage(path)
 }
 
 for (const [, asset] of index.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
@@ -26,7 +30,18 @@ for (const [, asset] of index.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
 await request('/logo.png', 200, 'image/png')
 
 const fatawa = await request('/data/fatwas.json', 200, 'application/json')
-assert.ok(Array.isArray(await fatawa.json()), 'Fatawa data must be a JSON array')
+const fatwas = await fatawa.json()
+assert.ok(Array.isArray(fatwas), 'Fatawa data must be a JSON array')
+const sitemap = await request('/sitemap-fatwa.xml', 200, 'application/xml')
+assert.match(fatawa.headers.get('cache-control') ?? '', /no-store/)
+assert.match(sitemap.headers.get('cache-control') ?? '', /no-store/)
+const sitemapXml = await sitemap.text()
+assert.match(sitemapXml, /<urlset\b/)
+if (fatwas.length) {
+  const path = `/fatwa/${encodeURIComponent(fatwas[0].number)}`
+  assert.ok(sitemapXml.includes(`<loc>${new URL(path, site).href}</loc>`))
+  await verifyPage(path)
+}
 
 const projects = await request('/api/public/projects', 200, 'application/json')
 const entries = await projects.json()

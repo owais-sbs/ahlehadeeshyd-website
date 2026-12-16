@@ -13,7 +13,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open `http://127.0.0.1:5174`. Vite forwards project and photo reads to `https://api.ahlehadeeshyd.com`.
+Open `http://127.0.0.1:5174`. Vite forwards projects, photos, and fatawa to `https://api.ahlehadeeshyd.com`. Set `FATWA_API_ORIGIN` before starting Vite to test fatawa against a different Prayer Track API, such as `http://127.0.0.1:5001`.
 
 To test the production build locally:
 

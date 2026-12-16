@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Converts the filled-in Fatwa Excel template into the data the website reads.
+// Converts the filled-in Fatwa Excel template to the legacy static export format.
 //
 // 1. Open the Excel file → File → Save As → "CSV UTF-8 (Comma delimited) (*.csv)"
 // 2. Run:  node scripts/import-fatwas.mjs path/to/fatwas.csv
-// 3. Commit public/data/fatwas.json and public/sitemap-fatwa.xml
+// The live website uses Prayer Track's published collection, documented in docs/FATWA-IMPORT.md.
 //
 // No packages needed. The script stops with a clear message if a row is wrong,
 // and nothing is written until every row is valid.
