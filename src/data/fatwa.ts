@@ -1,9 +1,6 @@
 // Fatwa data model, categories and loading.
 //
-// The fatwas themselves are in public/data/fatwas.json. That file is generated
-// from the Excel template with:  node scripts/import-fatwas.mjs <file.csv>
-// It is fetched only when someone opens a fatwa page, so it does not slow
-// down the rest of the site.
+// CloudFront and the local Vite proxy serve the Prayer Track collection at this URL.
 
 import { useQuery } from '@tanstack/react-query'
 
@@ -40,6 +37,7 @@ export const FATWA_DATA_URL = '/data/fatwas.json'
 export function useFatwas() {
   return useQuery({
     queryKey: [FATWA_DATA_URL],
+    staleTime: 0,
     async queryFn({ signal }): Promise<Fatwa[]> {
       const response = await fetch(FATWA_DATA_URL, { credentials: 'omit', signal })
       if (!response.ok) throw new Error('Could not load the fatawa')

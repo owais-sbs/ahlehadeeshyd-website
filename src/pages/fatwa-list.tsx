@@ -132,7 +132,9 @@ export default function FatwaListPage() {
 
               {results.length === 0 ? (
                 <p className='text-center text-muted-foreground py-12'>
-                  No fatwa matches your search. Try fewer or different words.
+                  {fatwas.length === 0
+                    ? 'No fatawa have been published yet.'
+                    : 'No fatwa matches your search. Try fewer or different words.'}
                 </p>
               ) : (
                 <div className='space-y-3'>

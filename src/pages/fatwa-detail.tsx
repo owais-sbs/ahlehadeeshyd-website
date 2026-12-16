@@ -12,7 +12,7 @@ import NotFound from '@/pages/not-found'
 export default function FatwaDetailPage() {
   const params = useParams<{ number: string }>()
   const number = decodeURIComponent(params.number ?? '')
-  const { data: fatwas, isLoading } = useFatwas()
+  const { data: fatwas, isLoading, isError, refetch } = useFatwas()
   const [copied, setCopied] = useState(false)
 
   const fatwa = fatwas?.find((f) => f.number === number)
@@ -50,6 +50,15 @@ export default function FatwaDetailPage() {
     return (
       <div className='flex justify-center py-32'>
         <Loader2 className='h-8 w-8 animate-spin text-primary' />
+      </div>
+    )
+  }
+
+  if (isError && !fatwas) {
+    return (
+      <div className='site-container py-12 text-center'>
+        <p role='alert' className='mb-4 text-red-700'>Could not load the fatawa.</p>
+        <Button variant='outline' onClick={() => void refetch()}>Try again</Button>
       </div>
     )
   }

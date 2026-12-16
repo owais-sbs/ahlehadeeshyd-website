@@ -8,10 +8,12 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 const projectApiPath = new RegExp('^/api/public/(?:projects(?:/[a-fA-F0-9-]+)?|photos/[a-fA-F0-9-]+)(?:\\?.*)?$')
+const fatwaPath = /^\/(?:data\/fatwas\.json|sitemap-fatwa\.xml)(?:\?.*)?$/
 
-function restrictProjectProxy(server: Pick<ViteDevServer, 'middlewares'>) {
+function restrictPublicProxy(server: Pick<ViteDevServer, 'middlewares'>) {
   server.middlewares.use((request, response, next) => {
-    if (!projectApiPath.test(request.url ?? '') || request.method === 'GET' || request.method === 'HEAD') {
+    const url = request.url ?? ''
+    if ((!projectApiPath.test(url) && !fatwaPath.test(url)) || request.method === 'GET' || request.method === 'HEAD') {
       return next()
     }
     response.writeHead(405, { Allow: 'GET, HEAD' }).end()
@@ -29,11 +31,22 @@ const projectProxy: ProxyOptions = {
   },
 }
 
+const publicProxy = {
+  [projectApiPath.source]: projectProxy,
+  [fatwaPath.source]: {
+    ...projectProxy,
+    target: process.env.FATWA_API_ORIGIN ?? projectProxy.target,
+    rewrite: (url: string) => url.startsWith('/sitemap-fatwa.xml')
+      ? '/api/public/fatwas/sitemap.xml'
+      : '/api/public/fatwas',
+  },
+}
+
 export default defineConfig({
   plugins: [react(), runtimeErrorOverlay(), themePlugin(), {
-    name: 'read-only-project-proxy',
-    configureServer: restrictProjectProxy,
-    configurePreviewServer: restrictProjectProxy,
+    name: 'read-only-public-proxy',
+    configureServer: restrictPublicProxy,
+    configurePreviewServer: restrictPublicProxy,
   }],
   resolve: {
     alias: {
@@ -49,10 +62,11 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5174,
     strictPort: true,
-    proxy: { [projectApiPath.source]: projectProxy },
+    proxy: publicProxy,
   },
   preview: {
     host: '127.0.0.1',
     port: 4173,
+    proxy: publicProxy,
   },
 })
